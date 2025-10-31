@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fiesta de Halloween</title>
+  <link href="https://fonts.googleapis.com/css2?family=Spooky+Halloween&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at center, #1a1a2e, #0f0f1f);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .invitation {
+      background-color: rgba(0, 0, 0, 0.75);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 100px auto;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255, 94, 0, 0.8);
+      position: relative;
+      z-index: 2;
+    }
+
+    .invitation h1 {
+      font-family: 'Spooky Halloween', cursive;
+      font-size: 3em;
+      color: #ff6b00;
+      margin-bottom: 10px;
+    }
+
+    .invitation p {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+
+    .activities {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .activities ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .activities li::before {
+      content: "👻 ";
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2em;
+      animation: float 6s infinite ease-in-out;
+      z-index: 3;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .emoji-top-left { top: -20px; left: -20px; }
+    .emoji-top-right { top: -20px; right: -20px; }
+    .emoji-bottom-left { bottom: -20px; left: -20px; }
+    .emoji-bottom-right { bottom: -20px; right: -20px; }
+    .emoji-left-center { top: 50%; left: -30px; transform: translateY(-50%); }
+    .emoji-right-center { top: 50%; right: -30px; transform: translateY(-50%); }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lightningCanvas"></canvas>
+
+  <div class="invitation">
+    <div class="emoji emoji-top-left">🎃</div>
+    <div class="emoji emoji-top-right">🕸️</div>
+    <div class="emoji emoji-bottom-left">🦇</div>
+    <div class="emoji emoji-bottom-right">🍕</div>
+    <div class="emoji emoji-left-center">👻</div>
+    <div class="emoji emoji-right-center">🧛</div>
+
+    <h1>Fiesta de Halloween</h1>
+    <p>¡Estás invitada a una noche espeluznante!</p>
+    <p><strong>📅 Hoy: 31 de octubre de 2025</strong></p>
+    <p>🕗 Desde las 3:00 P.M. hasta que los fantasmas se cansen</p>
+    <p>📍 Nuestro nidito en Discord</p>
+
+    <div class="activities">
+      <p><strong>Actividades:</strong></p>
+      <ul>
+        <li>Maratón de películas de terror hasta muy tarde</li>
+        <li>Pizza, gaseosa y popcorn ilimitado</li>
+        <li>Concurso de disfraces improvisado</li>
+        <li>Charlas tenebrosas y juegos nocturnos</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      Confirma tu asistencia respondiendo al mensaje ⚡ 
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('lightningCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function drawLightning(x, y, segments = 10, spread = 50) {
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let i = 0; i < segments; i++) {
+        x += (Math.random() - 0.5) * spread;
+        y += canvas.height / segments;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function flashStorm() {
+      let strikes = Math.floor(Math.random() * 3) + 1;
+      for (let i = 0; i < strikes; i++) {
+        setTimeout(() => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let startX = Math.random() * canvas.width;
+          drawLightning(startX, 0);
+        }, i * 300);
+      }
+
+      // Fade out after storm
+      setTimeout(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }, strikes * 300 + 500);
+    }
+
+    function loopStorm() {
+      flashStorm();
+      let next = Math.random() * 5000 + 3000;
+      setTimeout(loopStorm, next);
+    }
+
+    loopStorm();
+  </script>
+</body>
+</html>
